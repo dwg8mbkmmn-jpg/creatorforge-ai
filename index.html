@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An open-source workspace for planning short-form videos and building better content prompts.">
+  <title>CreatorForge AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CreatorForge<span class="muted">.ai</span></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <button class="nav active" data-view="studio">✦ <span>Script studio</span></button>
+    <button class="nav" data-view="ideas">▦ <span>Idea generator</span></button>
+    <button class="nav" data-view="calendar">◷ <span>Content planner</span></button>
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div><span>Local workspace</span>
+      <p>Your drafts stay in this browser.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">CREATOR WORKSPACE</span><h1 id="page-title">Script studio</h1></div>
+      <span class="tag">OPEN SOURCE PROJECT</span>
+    </header>
+
+    <section class="view" id="studio-view">
+      <div class="intro">
+        <div><h2>Make your next video count.</h2><p>Build a clear brief and generate a ready-to-use AI writing prompt.</p></div>
+        <div class="spark">✦</div>
+      </div>
+      <div class="workspace-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><span class="eyebrow">01 / YOUR BRIEF</span><h3>Video details</h3></div><span class="step">INPUT</span></div>
+          <label for="topic">What is your video about?</label>
+          <textarea id="topic" rows="3" placeholder="e.g. 5 surprising facts about the ocean"></textarea>
+          <div class="two-col">
+            <div><label for="platform">Platform</label><select id="platform"><option>TikTok</option><option>YouTube Shorts</option><option>Instagram Reels</option></select></div>
+            <div><label for="length">Video length</label><select id="length"><option>30 seconds</option><option selected>45 seconds</option><option>60 seconds</option><option>90 seconds</option></select></div>
+          </div>
+          <label for="style">Content style</label>
+          <select id="style"><option>Educational and engaging</option><option>Mysterious storytelling</option><option>Fast-paced facts</option><option>Documentary narration</option><option>Conversational and casual</option><option>Motivational</option></select>
+          <label for="audience">Target audience</label>
+          <input id="audience" value="People who enjoy learning interesting things" placeholder="Who should watch?">
+          <label for="notes">Extra instructions <span class="optional">OPTIONAL</span></label>
+          <textarea id="notes" rows="2" placeholder="Any facts, sources, tone or details to include..."></textarea>
+          <button class="primary" id="generate">Generate writing prompt <span>↗</span></button>
+          <p class="fine-print">Creates a structured prompt you can use with an AI writing assistant. It does not call an AI API.</p>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-heading"><div><span class="eyebrow">02 / YOUR OUTPUT</span><h3>Creative brief</h3></div><span class="live-dot">● READY</span></div>
+          <div id="empty-state" class="empty-state"><div class="empty-icon">✧</div><h3>Your next idea starts here.</h3><p>Fill in the brief, then generate a prompt. Your output will appear here.</p></div>
+          <div id="result" class="result hidden">
+            <div class="result-meta"><span id="result-platform">TIKTOK</span><span id="result-length">45 SECONDS</span></div>
+            <h2 id="result-title">Your video brief</h2>
+            <div id="prompt-text" class="prompt-text"></div>
+            <div class="action-row"><button class="secondary" id="copy-prompt">Copy prompt</button><button class="secondary" id="save-draft">Save draft</button></div>
+          </div>
+          <div class="output-tip"><span>✦</span><p><strong>Creator tip</strong><br>Ask for a strong opening in the first two seconds, then keep each sentence focused on one idea.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view hidden" id="ideas-view">
+      <div class="intro"><div><h2>Find your next topic.</h2><p>Get a starting list of content angles for your niche.</p></div><div class="spark">✦</div></div>
+      <section class="panel">
+        <label for="niche">Your content niche</label><input id="niche" placeholder="e.g. science, history, technology, football">
+        <button class="primary compact" id="make-ideas">Generate ideas ↗</button>
+        <div id="idea-list" class="idea-list"><p class="muted">Your ideas will appear here.</p></div>
+      </section>
+    </section>
+
+    <section class="view hidden" id="calendar-view">
+      <div class="intro"><div><h2>Keep your ideas moving.</h2><p>Save draft topics and organise what you want to publish next.</p></div><div class="spark">◷</div></div>
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR WORK</span><h3>Saved drafts</h3></div><span class="step" id="draft-count">0 DRAFTS</span></div>
+        <div id="draft-list" class="draft-list"><p class="muted">No drafts saved yet. Create a prompt in the Script studio and save it here.</p></div>
+      </section>
+    </section>
+    <footer>CreatorForge AI · An independent open-source learning project</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
